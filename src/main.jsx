@@ -14,6 +14,9 @@ import ContactPage from "./pages/ContactPage";
 import App from "./App";
 import ProfilePage from "./pages/ProfilePage";
 import PostPage from "./pages/PostPage";
+import ProductDisplay from "./pages/ProductDisplay";
+import CartProvider, { CartContext } from "./context/cartContext";
+import CartPage from "./pages/CartPage";
 
 // types of routing
 // 1. Data mode type roting - Latest
@@ -57,16 +60,20 @@ createRoot(document.getElementById("root")).render(
   // Data mode type routing
   // <RouterProvider router={router} />,
 
-  <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<App />}>
-        <Route path="" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/profile/:id" element={<ProfilePage />} />
-        <Route path="/posts" element={<PostPage />} />
-      </Route>
-    </Routes>
-  </BrowserRouter>,
+  <CartProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<App />}>
+          <Route path="" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/profile/:id" element={<ProfilePage />} />
+          <Route path="/posts" element={<PostPage />} />
+          <Route path="/product" element={<ProductDisplay />} />
+          <Route path="/cart" element={<CartPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </CartProvider>,
 );
