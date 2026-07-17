@@ -17,6 +17,9 @@ import PostPage from "./pages/PostPage";
 import ProductDisplay from "./pages/ProductDisplay";
 import CartProvider, { CartContext } from "./context/cartContext";
 import CartPage from "./pages/CartPage";
+import AuthProvider from "./context/AuthContext";
+import { Provider } from "react-redux";
+import store from "./store.js";
 
 // types of routing
 // 1. Data mode type roting - Latest
@@ -60,7 +63,10 @@ createRoot(document.getElementById("root")).render(
   // Data mode type routing
   // <RouterProvider router={router} />,
 
-  <CartProvider>
+  // <AuthProvider>
+  //   <CartProvider>
+
+  <Provider store={store}>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />}>
@@ -75,5 +81,7 @@ createRoot(document.getElementById("root")).render(
         </Route>
       </Routes>
     </BrowserRouter>
-  </CartProvider>,
+  </Provider>,
+  //   </CartProvider>
+  // </AuthProvider>,
 );

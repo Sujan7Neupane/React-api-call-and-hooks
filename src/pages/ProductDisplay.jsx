@@ -1,13 +1,22 @@
 import React, { useContext, useState } from "react";
 import { product } from "../data/product.js";
 import { CartContext } from "../context/cartContext.jsx";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../slices/cartSlice.js";
 
 const ProductDisplay = () => {
   const [data, setData] = useState(product);
+  console.log(data);
+
   // console.log(data);
 
-  const { cart, setCart } = useContext(CartContext);
+  // const { cart, setCart } = useContext(CartContext);
   // console.log(cart);
+
+  const dispatch = useDispatch();
+
+  const { cart } = useSelector((state) => state.cart);
+  console.log(cart);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
@@ -48,15 +57,16 @@ const ProductDisplay = () => {
           <button
             className="border p-2 rounded mt-2 cursor-pointer bg-amber-400 text-white hover:bg-amber-300"
             onClick={() =>
-              setCart([
-                ...cart,
-                {
+              dispatch(
+                addToCart({
+                  id: item.id,
                   name: item.name,
+                  category: item.category,
                   price: item.price,
-                  id: Date.now(),
                   image: item.image,
-                },
-              ])
+                  qty: 1,
+                }),
+              )
             }
           >
             Add to Cart
@@ -68,3 +78,23 @@ const ProductDisplay = () => {
 };
 
 export default ProductDisplay;
+
+// Using context api
+{
+  /* <button
+  className="border p-2 rounded mt-2 cursor-pointer bg-amber-400 text-white hover:bg-amber-300"
+  onClick={() =>
+    setCart([
+      ...cart,
+      {
+        name: item.name,
+        price: item.price,
+        id: Date.now(),
+        image: item.image,
+      },
+    ])
+  }
+>
+  Add to Cart
+</button>; */
+}

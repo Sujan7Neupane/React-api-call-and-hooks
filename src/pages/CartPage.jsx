@@ -1,10 +1,12 @@
 import React, { useContext } from "react";
 import { CartContext } from "../context/cartContext";
+import { useSelector } from "react-redux";
 
 const CartPage = () => {
-  const { cart } = useContext(CartContext);
+  const { cart } = useSelector((state) => state.cart);
+  // const { cart } = useContext(CartContext);
 
-  console.log(cart);
+  // console.log(cart);
 
   return (
     <div className="max-w-5xl mx-auto p-6">
